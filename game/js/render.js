@@ -6,13 +6,17 @@ const GardenRender = (function () {
   const W = 780, H = 640;
   const MARGIN = 34, GAP = 14;
   const CELL = (W - MARGIN * 2 - GAP * (BED_COLS - 1)) / BED_COLS;
+  /* Rows need their own height: square 167.5px cells push row 4 to
+     y = 640.5, entirely off the 640px canvas (plots 12-15 invisible
+     and unclickable). Rows span y=96..624 with a 16px bottom margin. */
+  const CELL_H = (H - 96 - 16 - GAP * (BED_ROWS - 1)) / BED_ROWS;
 
   function cellRect(i) {
     const r = Math.floor(i / BED_COLS), c = i % BED_COLS;
     return {
       x: MARGIN + c * (CELL + GAP),
-      y: 96 + r * (CELL + GAP),
-      w: CELL, h: CELL
+      y: 96 + r * (CELL_H + GAP),
+      w: CELL, h: CELL_H
     };
   }
 
