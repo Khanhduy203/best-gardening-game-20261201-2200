@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunnybrook Garden — a cozy gardening game</title>
+<link rel="stylesheet" href="css/garden.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">&#127807;</span>
+      <div>
+        <h1>Sunnybrook Garden</h1>
+        <p class="tagline">Plant, water, harvest — earn 600 gold before winter ends!</p>
+      </div>
+    </div>
+    <div class="coins-box" title="Your gold">
+      <span class="coin-icon" aria-hidden="true">&#9679;</span>
+      <span id="coins">40</span><span class="coin-label"> gold</span>
+    </div>
+    <div class="goal-box">
+      <div class="goal-text"><span id="goal-earned">0</span> / 600 gold earned</div>
+      <div class="goal-bar"><div id="goal-fill"></div></div>
+    </div>
+    <div class="calendar-box">
+      <div class="season-line"><span id="season-name">Spring</span> &middot; Day <span id="day-num">1</span> of 28</div>
+      <div id="calendar" class="calendar" aria-label="Season calendar"></div>
+    </div>
+    <button id="end-day" class="btn primary" title="End the day (Space)">End Day &#127769;</button>
+    <button id="sound-toggle" class="btn" title="Toggle sound (M)">&#128266; Sound</button>
+  </header>
+
+  <main>
+    <section class="garden-wrap">
+      <canvas id="garden" width="780" height="640"></canvas>
+      <div id="banner" class="banner hidden"></div>
+      <div id="end-screen" class="end-screen hidden"></div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel tools-panel">
+        <h2>Tools <span class="hint">keys 1&ndash;3</span></h2>
+        <div class="tools">
+          <button class="tool" id="tool-hand" data-tool="hand" title="Plant seeds &amp; harvest crops (1)">
+            <span class="tool-icon">&#9995;</span><span class="tool-name">Hand</span>
+            <span class="tool-desc">plant &amp; harvest</span>
+          </button>
+          <button class="tool selected" id="tool-can" data-tool="can" title="Water a bed (2)">
+            <span class="tool-icon">&#128167;</span><span class="tool-name">Watering Can</span>
+            <span class="tool-desc">water a bed</span>
+          </button>
+          <button class="tool" id="tool-shovel" data-tool="shovel" title="Clear a bed (3)">
+            <span class="tool-icon">&#9936;</span><span class="tool-name">Shovel</span>
+            <span class="tool-desc">clear a bed</span>
+          </button>
+        </div>
+        <div class="in-hand">In hand: <strong id="in-hand-name">Watering Can</strong></div>
+      </section>
+
+      <section class="panel shop-panel">
+        <h2>Seed Shop <span class="hint">key B</span></h2>
+        <ul id="shop-list" class="shop-list"></ul>
+      </section>
+
+      <section class="panel inv-panel">
+        <h2>Seed Pouch</h2>
+        <ul id="seed-inventory" class="inv-list"></ul>
+        <h2>Harvest Basket</h2>
+        <ul id="harvest-inventory" class="inv-list"></ul>
+        <button id="sell-all" class="btn sell">Sell harvest &#128176;</button>
+      </section>
+
+      <section class="panel log-panel">
+        <h2>Garden Notes</h2>
+        <ul id="log" class="log"></ul>
+      </section>
+
+      <section class="panel help-panel">
+        <h2>How to play</h2>
+        <p>Click a bed with the <strong>Hand</strong> to plant the selected seed, or to pick a ripe crop. Use the <strong>Watering Can</strong> on a bed so its crop grows overnight. Sell your harvest for gold. Crops grow faster in their favourite season.</p>
+        <p><strong>Goal:</strong> earn <strong>600 gold</strong> by the end of Winter (Day 28). Run out of gold with nothing growing and nothing to sell, and the garden is lost.</p>
+        <p class="keys">Mouse: use tool &middot; 1/2/3: tools &middot; Space: end day &middot; B: shop &middot; M: sound</p>
+      </section>
+    </aside>
+  </main>
+</div>
+<script src="js/crops.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/state.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
